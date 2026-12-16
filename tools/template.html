@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GilaBola · Football match predictions</title>
+<meta name="description" content="GilaBola: daily football match predictions for the Premier League, La Liga, Serie A and Bundesliga — likely winner, scoreline, goals and timing, blended from several forecasts.">
+<meta name="theme-color" content="#14502a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GilaBola">
+<style>
+:root {
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --color-bg: #f4f6f3; --color-panel: #ffffff; --color-fg: #17201a; --color-fg-muted: #5f6b63; --color-border-line: #dfe5e0;
+  --color-ok: #1e8a4c; --color-warn: #b7791f; --color-bad: #c0392b;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15px; --cds-font-size-heading: 19px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-radius: 12px;
+  --cds-chart-grid: #e7ece8; --cds-chart-muted: #9aa39c; --cds-dur-slow: .25s; --cds-ease-out: cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --color-bg: #0e1310; --color-panel: #172019; --color-fg: #e8efe9; --color-fg-muted: #9aa8a0; --color-border-line: #26322a;
+    --color-ok: #4cc38a; --color-warn: #e0b052; --color-bad: #ef6b5b; --cds-chart-grid: #243029; --cds-chart-muted: #6b7a70; }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); }
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton::after { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 70%; height: .9em; border-radius: 6px; background: var(--cds-chart-grid); }
+.fp-list.dash-skeleton::after { display: none; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 8px 10px; }
+.fp-install { display: none; margin-top: 14px; border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 600; font-size: 14px; background: #f4d35e; color: #14502a; cursor: pointer; }
+.fp-install.show { display: inline-flex; align-items: center; gap: 6px; }
+.fp-hint { display: none; margin: 10px 0 0; font-size: 12.5px; opacity: .9; }
+.fp-hint.show { display: block; }
+.fp-updated { margin: 8px 0 0; font-size: 12.5px; opacity: .85; }
+.fp-skel-card { height: 330px; border-radius: 14px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+@media (prefers-reduced-motion: no-preference) { .fp-skel-card { animation: pulse 1.4s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .55; } } }
+.fp-src td:last-child { white-space: nowrap; }
+.fp-legal { margin-top: 14px; font-size: 12px; color: var(--color-fg-muted); line-height: 1.5; max-width: 80ch; }
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="fp">
+  <header class="fp-hero" id="title">
+    <svg class="fp-lines" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2">
+        <rect x="10" y="10" width="780" height="220"/><line x1="560" y1="10" x2="560" y2="230"/>
+        <circle cx="560" cy="120" r="54"/><circle cx="560" cy="120" r="3" fill="rgba(255,255,255,.35)"/>
+        <rect x="690" y="60" width="100" height="120"/><rect x="750" y="92" width="40" height="56"/>
+      </g>
+    </svg>
+    <div class="fp-hero-in">
+      <p class="fp-kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#14502a"/><path d="M12 2v5M2.5 9.5L8 10M5.5 19l4-4.5M18.5 19l-4-4.5M21.5 9.5L16 10" stroke="#14502a" stroke-width="1.3" fill="none"/></svg>
+        Next 7 days · Premier League · La Liga · Serie A · Bundesliga
+      </p>
+      <h1 class="fp-title">GilaBola</h1>
+      <p class="fp-sub">Who wins, the likely score, how many goals and when, blended from several independent forecasts and the latest team news. Times are Malaysia time (MYT).</p>
+      <p class="fp-updated" id="updated"></p>
+      <button class="fp-install" id="install" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Install GilaBola
+      </button>
+      <p class="fp-hint" id="ioshint">To install on iPhone: tap the Share button, then <b>Add to Home Screen</b>.</p>
+    </div>
+  </header>
+
+  <div class="fp-take" id="highlights">
+    <div class="fp-tile">
+      <div class="fp-ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M10 14h4v3h-4zM8 20h8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div>
+      <div><h3>Strongest favourite</h3><div class="fp-big dash-skeleton" id="banker-p">—</div><p class="dash-skeleton" id="banker-m">—</p></div>
+    </div>
+    <div class="fp-tile">
+      <div class="fp-ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 8l3 2.2-1.1 3.5h-3.8L9 10.2z" fill="currentColor"/></svg></div>
+      <div><h3>Most goals expected</h3><div class="fp-big dash-skeleton" id="goals-p">—</div><p class="dash-skeleton" id="goals-m">—</p></div>
+    </div>
+    <div class="fp-tile">
+      <div class="fp-ico"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+      <div><h3>Closest match</h3><div class="fp-big dash-skeleton" id="close-p">—</div><p class="dash-skeleton" id="close-m">—</p></div>
+    </div>
+  </div>
+
+  <div class="fp-controls" id="filters">
+    <div class="fp-chips" role="group" aria-label="League">
+      <button type="button" class="fp-chip on" data-league="">All leagues</button>
+      <button type="button" class="fp-chip" data-league="Premier League">Premier League</button>
+      <button type="button" class="fp-chip" data-league="La Liga">La Liga</button>
+      <button type="button" class="fp-chip" data-league="Serie A">Serie A</button>
+      <button type="button" class="fp-chip" data-league="Bundesliga">Bundesliga</button>
+      <button type="button" class="fp-chip" data-league="Champions League">Champions League</button>
+    </div>
+    <label>Day (MYT)<select class="dash-select" id="f-day" aria-label="Day"><option value="">All days</option></select></label>
+    <label>Sort by
+      <select class="dash-select" id="f-sort" aria-label="Sort">
+        <option value="time">Kickoff time</option>
+        <option value="conf">Most confident pick</option>
+        <option value="goals">Most goals expected</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="fp-list" id="matches">
+    <div class="fp-skel-card"></div><div class="fp-skel-card"></div><div class="fp-skel-card"></div>
+  </div>
+
+  <div class="fp-foot" id="method">
+    <details>
+      <summary>How the predictions work</summary>
+      <p>Each match blends independent forecasts. <b>Sportradar's match model</b> gives win, draw and loss chances, which are turned into expected goals. The <b>season xG model</b> rates each team's attack and defence from the quality of chances it has created and allowed all season (expected goals), with home advantage. The <b>table and form model</b> uses the points-per-game gap. <b>Opta's supercomputer</b> predictions are added when Opta publishes them.</p>
+      <p>The sources' expected goals are averaged (Sportradar 45%, xG model 35%, table model 20%; with Opta: 35/25/25/15), and every number comes from that blend through a Poisson score model: win chances, total goals, the five likeliest scores, winning margins and "both teams score". "Sources agree" means every source picks the same result within 12 points; when they disagree, the confidence is lowered one level.</p>
+      <p>Goal timing spreads the expected goals over six 15-minute periods using the typical top-flight pattern, so it shows when goals usually come, not anything specific to these two teams. "Predicted score" is the likeliest score that matches the predicted result. Confidence is High at 60% or more, Medium from 45%, Low below that.</p>
+      <p>Team badges are simple club-colour shields with a short code, not official crests. Team news comes from club and press reports and can change before kickoff. Predictions are rebuilt every morning.</p>
+    </details>
+    <p class="fp-legal">GilaBola is an independent fan project, for entertainment and football analysis only. Predictions are probabilities, not guarantees, and are not betting advice. Not affiliated with any league or club. Data sources: Sportradar, Opta (when published), and season xG tables from Squawka, StatMuse and statz.ai.</p>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+{{TEAM}}
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const state = { league: '', day: '', sort: 'time' };
+  let ROWS = [];
+  const num = (v) => +v;
+  const pc = (v) => (+v) + '%';
+  const pickP = (r) => Math.max(num(r.p_home), num(r.p_draw), num(r.p_away));
+  const CHART = ['#1f6b3a', '#c0392b'];
+
+  function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function lum(h) { const [r, g, b] = hexRgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+  const ink = (bg) => (lum(bg) > 0.45 ? '#111111' : '#FFFFFF');
+  function dist(a, b) { const x = hexRgb(a), y = hexRgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
+  function hashColor(name) { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const hues = ['#2d6a4f', '#1d3557', '#9d0208', '#6a4c93', '#e76f51', '#0077b6', '#bc6c25']; return hues[h % hues.length]; }
+  function team(name) {
+    const t = TEAM[name];
+    if (t) return { c1: t[0], c2: t[1], code: t[2] };
+    const code = String(name).replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase() || '?';
+    return { c1: hashColor(name), c2: '#FFFFFF', code };
+  }
+  function barColor(t) { return lum(t.c1) > 0.8 ? (lum(t.c2) > 0.8 ? '#555555' : t.c2) : t.c1; }
+  let clipN = 0;
+  function badge(name) {
+    const t = team(name);
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 46 54'); svg.setAttribute('class', 'fp-badge'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', name + ' badge');
+    const id = 'clip' + (++clipN);
+    const shape = 'M23 2 L43 8 V26 C43 39 34 47 23 52 C12 47 3 39 3 26 V8 Z';
+    const defs = document.createElementNS(SVGNS, 'defs'); const cp = document.createElementNS(SVGNS, 'clipPath'); cp.setAttribute('id', id);
+    const p0 = document.createElementNS(SVGNS, 'path'); p0.setAttribute('d', shape); cp.appendChild(p0); defs.appendChild(cp); svg.appendChild(defs);
+    const g = document.createElementNS(SVGNS, 'g'); g.setAttribute('clip-path', `url(#${id})`);
+    const bg = document.createElementNS(SVGNS, 'rect'); bg.setAttribute('width', 46); bg.setAttribute('height', 54); bg.setAttribute('fill', t.c1); g.appendChild(bg);
+    const band = document.createElementNS(SVGNS, 'rect'); band.setAttribute('y', 36); band.setAttribute('width', 46); band.setAttribute('height', 18); band.setAttribute('fill', t.c2); g.appendChild(band);
+    svg.appendChild(g);
+    const edge = document.createElementNS(SVGNS, 'path'); edge.setAttribute('d', shape); edge.setAttribute('fill', 'none'); edge.setAttribute('stroke', 'rgba(0,0,0,.25)'); edge.setAttribute('stroke-width', '1.5'); svg.appendChild(edge);
+    const tx = document.createElementNS(SVGNS, 'text'); tx.setAttribute('x', 23); tx.setAttribute('y', 28); tx.setAttribute('text-anchor', 'middle');
+    tx.setAttribute('font-size', t.code.length > 2 ? 12 : 14); tx.setAttribute('font-weight', 700); tx.setAttribute('font-family', 'system-ui, sans-serif'); tx.setAttribute('fill', ink(t.c1));
+    tx.textContent = t.code; svg.appendChild(tx);
+    return svg;
+  }
+
+  function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function v(tag, cls, r, f, fmt) { return mk(tag, cls, r[f] == null ? '—' : (fmt ? fmt(r[f]) : r[f])); }
+  function kpi(r, f, label, fmt) { const k = mk('div', 'fp-kpi'); k.append(v('b', '', r, f, fmt), mk('i', '', label)); return k; }
+  function sec(title, ...kids) { const s = mk('div', 'fp-sec'); s.append(mk('h4', '', title), ...kids); return s; }
+  function hrows(r, items) {
+    const g = mk('div', 'fp-rows'); const max = Math.max(...items.map(([f]) => num(r[f])), 1);
+    items.forEach(([f, label, col]) => { const t = mk('div', 'fp-track'); const fill = mk('div', 'fp-fill'); fill.style.width = (num(r[f]) / max * 100) + '%'; fill.style.background = col; t.appendChild(fill); g.append(mk('span', '', label), t, v('span', '', r, f, pc)); });
+    return g;
+  }
+  function cols(r, items, color, fmt, aria) {
+    const box = mk('div', 'fp-cols'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', aria);
+    const max = Math.max(...items.map(([f]) => num(r[f])), 0.0001);
+    items.forEach(([f, label]) => { const c = mk('div', 'fp-col'); const b = mk('div'); b.style.height = Math.max(2, num(r[f]) / max * 48) + 'px'; b.style.background = color; c.append(v('span', '', r, f, fmt), b, mk('span', '', label)); box.appendChild(c); });
+    return box;
+  }
+
+  function probBar(r) {
+    const th = team(r.home), ta = team(r.away);
+    let ch = barColor(th), ca = barColor(ta);
+    if (dist(ch, ca) < 90) ca = lum(ta.c2) > 0.8 ? '#555555' : ta.c2;
+    if (dist(ch, ca) < 90) { ch = CHART[0]; ca = CHART[1]; }
+    const bar = mk('div', 'fp-bar'); bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', `${r.home} win ${r.p_home}%, draw ${r.p_draw}%, ${r.away} win ${r.p_away}%`);
+    [['p_home', ch], ['p_draw', null], ['p_away', ca]].forEach(([f, col]) => {
+      const s = v('span', '', r, f, pc); s.style.flex = num(r[f]) + ' 1 0';
+      s.style.background = col || 'var(--cds-chart-muted)'; s.style.color = col ? ink(col) : '#fff';
+      if (num(r[f]) < 10) s.style.color = 'transparent';
+      bar.appendChild(s);
+    });
+    return { bar, ch, ca };
+  }
+
+  function card(r) {
+    const c = mk('article', 'fp-card');
+    const top = mk('div', 'fp-card-top'); const lg = mk('span', 'fp-lg'); const dot = mk('i'); dot.style.background = LEAGUE_DOT[r.league] || 'var(--pitch)';
+    lg.append(dot, mk('span', '', r.league)); top.append(lg, mk('span', '', r.kickoff_myt + ' MYT'));
+    const body = mk('div', 'fp-card-body');
+    const teams = mk('div', 'fp-teams');
+    const side = (name, rank, pts) => { const d = mk('div', 'fp-team'); d.append(badge(name), mk('b', '', name), mk('small', '', `#${rank} · ${pts} pts`)); return d; };
+    const sc = mk('div', 'fp-board'); sc.append(mk('span', 'n', String(r.predicted_score).replace('-', ' – ')), mk('small', '', 'Predicted'));
+    teams.append(side(r.home, r.home_rank, r.home_pts), sc, side(r.away, r.away_rank, r.away_pts));
+    const { bar, ch, ca } = probBar(r);
+    const leg = mk('div', 'fp-legend'); leg.append(mk('span', '', r.home_short + ' win'), mk('span', '', 'Draw'), mk('span', '', r.away_short + ' win'));
+    const pills = mk('div', 'fp-pills'); const p1 = mk('span', 'fp-pick'); p1.append(document.createTextNode('Pick: '), mk('b', '', r.pick_team));
+    pills.append(p1, mk('span', 'fp-pill ' + r.pick_conf, r.pick_conf + ' confidence'), mk('span', 'fp-pill ' + (r.agree === 'Sources agree' ? 'agree' : r.agree === 'Sources disagree' ? 'disagree' : ''), r.agree));
+    const kp = mk('div', 'fp-kpis'); kp.append(kpi(r, 'xg_total', 'Goals exp.', (x) => (+x).toFixed(2)), kpi(r, 'p_over_2_5', 'Over 2.5', pc), kpi(r, 'p_btts', 'Both score', pc), kpi(r, 'first_goal_min', '1st goal', (x) => '~' + x + "'"));
+    body.append(teams, bar, leg, pills, kp);
+
+    const det = mk('details'); det.append(mk('summary', '', 'Match centre: analysis, sources, scorelines, timing, stats'));
+    const more = mk('div', 'fp-more');
+    det.addEventListener('toggle', () => { if (det.open && !more.childElementCount) fill(); }, { once: false });
+    function fill() {
+      const srcT = mk('table', 'fp-src'); const thd = mk('thead'); const hr = mk('tr');
+      ['Source', r.home_short, 'Draw', r.away_short, 'Exp. goals'].forEach((t) => hr.appendChild(mk('th', '', t))); thd.appendChild(hr);
+      const sb = mk('tbody');
+      const srow = (label, pre, xgF, cls) => { const tr = mk('tr', cls || ''); tr.appendChild(mk('td', '', label)); ['_home', '_draw', '_away'].forEach((suf) => tr.appendChild(v('td', '', r, pre + suf, pc))); tr.appendChild(mk('td', '', xgF || '')); sb.appendChild(tr); };
+      srow('Sportradar model', 'sr', r.sr_xg);
+      if (r.opta_home != null) srow('Opta supercomputer', 'opta', '');
+      if (r.xgm_home != null) srow('Season xG model', 'xgm', r.xgm_xg);
+      srow('Table & form model', 'tab', r.tab_xg);
+      const tr = mk('tr', 'final'); tr.appendChild(mk('td', '', 'Blended')); ['p_home', 'p_draw', 'p_away'].forEach((f) => tr.appendChild(v('td', '', r, f, pc))); tr.appendChild(mk('td', '', (+r.xg_home).toFixed(2) + '-' + (+r.xg_away).toFixed(2))); sb.appendChild(tr);
+      srcT.append(thd, sb); const srcWrap = mk('div'); srcWrap.style.overflowX = 'auto'; srcWrap.appendChild(srcT);
+      const srcNote = mk('p', 'fp-note', 'xG data: ' + r.xg_source + (r.opta_home != null ? '' : '. Opta has not published this match yet.'));
+      const sg = mk('div', 'fp-rows'); const smax = Math.max(...[1, 2, 3, 4, 5].map((i) => num(r['score' + i + '_p'])));
+      [1, 2, 3, 4, 5].forEach((i) => { const t = mk('div', 'fp-track'); const f = mk('div', 'fp-fill'); f.style.width = (num(r['score' + i + '_p']) / smax * 100) + '%'; f.style.background = 'var(--pitch)'; t.appendChild(f); sg.append(mk('span', '', r['score' + i]), t, v('span', '', r, 'score' + i + '_p', pc)); });
+      const totK = mk('div', 'fp-kpis sm'); totK.append(kpi(r, 'p_over_1_5', 'Over 1.5', pc), kpi(r, 'p_over_2_5', 'Over 2.5', pc), kpi(r, 'p_over_3_5', 'Over 3.5', pc), kpi(r, 'p_nil_nil', '0-0', pc));
+      const timK = mk('div', 'fp-kpis sm'); timK.append(kpi(r, 'p_goal_1h', 'Goal 1st half', pc), kpi(r, 'p_goal_by30', "Goal by 30'", pc), kpi(r, 'p_home_scores_first', r.home_short + ' 1st', pc), kpi(r, 'p_away_scores_first', r.away_short + ' 1st', pc));
+      const st = mk('table', 'fp-stats'); const tb = mk('tbody');
+      [['home_rank', 'Position', 'away_rank'], ['home_record', 'Record', 'away_record'], ['home_pts', 'Points', 'away_pts'], ['home_ppg', 'Points / game', 'away_ppg'], ['home_xg_pg', 'xG created / game', 'away_xg_pg'], ['home_xga_pg', 'xG allowed / game', 'away_xga_pg'], ['home_last', 'Last match', 'away_last']].forEach(([hf, lab, af]) => { const tr2 = mk('tr'); tr2.append(v('td', '', r, hf), mk('td', '', lab), v('td', '', r, af)); tb.appendChild(tr2); });
+      st.appendChild(tb);
+      more.append(
+        sec('Analysis', mk('p', 'fp-text', r.analysis)),
+        sec('Team news', mk('p', 'fp-text', r.news)),
+        sec('Sources compared', srcWrap, srcNote),
+        sec('Likeliest scorelines', sg),
+        sec('Total goals', cols(r, [['goals_0', '0'], ['goals_1', '1'], ['goals_2', '2'], ['goals_3', '3'], ['goals_4', '4'], ['goals_5plus', '5+']], 'var(--pitch)', pc, 'Chance of each total number of goals'), totK),
+        sec('Winning margin', hrows(r, [['m_home3', r.home_short + ' by 3+', ch], ['m_home2', r.home_short + ' by 2', ch], ['m_home1', r.home_short + ' by 1', ch], ['m_draw', 'Draw', 'var(--cds-chart-muted)'], ['m_away1', r.away_short + ' by 1', ca], ['m_away2', r.away_short + ' by 2', ca], ['m_away3', r.away_short + ' by 3+', ca]])),
+        sec('When goals come (expected goals per 15 min)', cols(r, [['t_0_15', "0-15'"], ['t_16_30', "16-30'"], ['t_31_45', "31-45'"], ['t_46_60', "46-60'"], ['t_61_75', "61-75'"], ['t_76_90', "76-90'"]], '#f4a261', (x) => (+x).toFixed(2), 'Expected goals in each 15-minute period'), timK),
+        sec('Season stats', st),
+      );
+    }
+    det.append(more); c.append(top, body, det);
+    return c;
+  }
+
+  const best = (R, f) => R.reduce((a, b) => (f(b) > f(a) ? b : a));
+  function setText(id, nodes) { const el = document.getElementById(id); el.classList.remove('dash-skeleton'); el.replaceChildren(...nodes.map((n) => typeof n === 'string' ? document.createTextNode(n) : n)); }
+  function tiles(R) {
+    if (!R.length) return;
+    const b = best(R, pickP);
+    setText('banker-p', [b.pick_team]);
+    setText('banker-m', [`${b.home_short} v ${b.away_short} · ${pickP(b)}% to win, ${b.predicted_score}`]);
+    const g = best(R, (r) => num(r.xg_total));
+    setText('goals-p', [(+g.xg_total).toFixed(2) + ' goals']);
+    setText('goals-m', [`${g.home_short} v ${g.away_short} · over 2.5: ${g.p_over_2_5}%`]);
+    const c = best(R, (r) => -Math.abs(num(r.p_home) - num(r.p_away)));
+    setText('close-p', [c.p_draw + '% draw']);
+    setText('close-m', [`${c.home_short} ${c.p_home}% · ${c.away_short} ${c.p_away}%`]);
+  }
+
+  function render() {
+    const el = document.getElementById('matches');
+    let R = ROWS.slice();
+    if (state.league) R = R.filter((r) => r.league === state.league);
+    if (state.day) R = R.filter((r) => r.day_myt === state.day);
+    if (state.sort === 'conf') R.sort((a, b) => pickP(b) - pickP(a));
+    else if (state.sort === 'goals') R.sort((a, b) => num(b.xg_total) - num(a.xg_total));
+    else R.sort((a, b) => String(a.kickoff_utc).localeCompare(String(b.kickoff_utc)));
+    el.replaceChildren(...(R.length ? R.map(card) : [mk('div', 'fp-empty', 'No matches for this league and day.')]));
+  }
+
+  document.querySelectorAll('.fp-chip').forEach((b) => b.addEventListener('click', () => {
+    state.league = b.getAttribute('data-league') || '';
+    document.querySelectorAll('.fp-chip').forEach((x) => x.classList.toggle('on', x === b));
+    render();
+  }));
+  document.getElementById('f-day').addEventListener('change', (e) => { state.day = e.target.value; render(); });
+  document.getElementById('f-sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.fp-card details').forEach((d) => { d.open = true; }));
+
+  function load() {
+    fetch('data.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+      ROWS = Array.isArray(d.rows) ? d.rows : [];
+      const sel = document.getElementById('f-day');
+      const days = [...new Set(ROWS.map((r) => r.day_myt))];
+      sel.replaceChildren(new Option('All days', ''), ...days.map((x) => new Option(x)));
+      if (d.built) {
+        const t = new Date(d.built);
+        document.getElementById('updated').textContent = 'Updated ' + t.toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' MYT';
+      }
+      tiles(ROWS); render();
+    }).catch(() => {
+      document.getElementById('matches').replaceChildren(mk('div', 'fp-err', 'Could not load the predictions. Check your connection and try again.'));
+    });
+  }
+  load();
+
+  // Install button (Android / desktop Chrome & Edge) and iPhone hint
+  let deferred = null;
+  const btn = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.classList.add('show'); });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.classList.remove('show'); });
+  window.addEventListener('appinstalled', () => btn.classList.remove('show'));
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) document.getElementById('ioshint').classList.add('show');
+
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();
+</script>
+</body>
+</html>
